@@ -78,4 +78,34 @@ class ContainerServiceTest {
                 .isInstanceOf(EntityNotFoundException.class)
                 .hasMessageContaining("Unknown container");
     }
+
+    @Test
+    void update_updatesContainerFields() {
+        Container existing = new Container();
+        existing.setContainerType("20FT");
+        existing.setCarrierId(1L);
+
+        Container updated = new Container();
+        updated.setContainerType("40FT");
+        updated.setCarrierId(2L);
+
+        when(containerRepository.findById(1L)).thenReturn(Optional.of(existing));
+        when(containerRepository.save(existing)).thenReturn(existing);
+
+        Container result = containerService.update(1L, updated);
+
+        assertThat(result.getContainerType()).isEqualTo("40FT");
+        assertThat(result.getCarrierId()).isEqualTo(2L);
+    }
+
+    @Test
+    void delete_removesExistingContainer() {
+        Container container = new Container();
+        container.setContainerCode("MSCU1234567");
+        when(containerRepository.findById(1L)).thenReturn(Optional.of(container));
+
+        containerService.delete(1L);
+
+        verify(containerRepository).delete(container);
+    }
 }

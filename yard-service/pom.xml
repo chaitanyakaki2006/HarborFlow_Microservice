@@ -24,6 +24,7 @@
     <dependency><groupId>com.h2database</groupId><artifactId>h2</artifactId><scope>test</scope></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-actuator</artifactId></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>org.springframework.cloud</groupId><artifactId>spring-cloud-starter-contract-verifier</artifactId><scope>test</scope></dependency>
   </dependencies>
   <dependencyManagement>
     <dependencies>
@@ -39,6 +40,15 @@
   <build>
     <plugins>
       <plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin>
+      <plugin>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-contract-maven-plugin</artifactId>
+        <version>4.1.2</version>
+        <extensions>true</extensions>
+        <configuration>
+          <baseClassForTests>com.harborflow.yard.contract.YardContractBase</baseClassForTests>
+        </configuration>
+      </plugin>
     </plugins>
   </build>
 </project>

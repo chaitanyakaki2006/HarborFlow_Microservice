@@ -1,5 +1,0 @@
-com\harborflow\carrier\CarrierServiceApplication.class
-com\harborflow\carrier\model\Carrier.class
-com\harborflow\carrier\service\CarrierService.class
-com\harborflow\carrier\controller\CarrierController.class
-com\harborflow\carrier\repository\CarrierRepository.class

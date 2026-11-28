@@ -38,4 +38,21 @@ class GateControllerSecurityIntegrationTest {
                         .param("containerCode", "MSCU1234567"))
                 .andExpect(status().isForbidden());
     }
+
+    @Test
+    void entry_acceptsAdminRole() throws Exception {
+        mockMvc.perform(post("/api/gate/entry")
+                        .header("X-Auth-Role", "ADMIN")
+                        .param("vehicleNumber", "AP39TR1234")
+                        .param("containerCode", "MSCU1234567"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void entry_rejectsMissingRole() throws Exception {
+        mockMvc.perform(post("/api/gate/entry")
+                        .param("vehicleNumber", "AP39TR1234")
+                        .param("containerCode", "MSCU1234567"))
+                .andExpect(status().isForbidden());
+    }
 }
